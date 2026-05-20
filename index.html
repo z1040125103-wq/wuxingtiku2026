@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吴兴区生产经营单位安全管理培训题库练习系统</title>
+    <style>
+        :root {
+            --primary-color: #1890ff;
+            --success-color: #52c41a;
+            --error-color: #f5222d;
+            --text-color: #333333;
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 首页样式 */
+        .home-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-top: 60px;
+        }
+
+        .home-card h1 {
+            margin-bottom: 30px;
+            color: #1f1f1f;
+            font-size: 24px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: #8c8c8c;
+        }
+
+        /* 题库主页样式 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .header h2 {
+            font-size: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            background: var(--card-bg);
+            padding: 5px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            gap: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px 0;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: bold;
+            color: #595959;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* 题目卡片样式 */
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .question-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #1f1f1f;
+        }
+
+        .options-list {
+            list-style: none;
+        }
+
+        .option-item {
+            padding: 10px 15px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-item:hover {
+            background-color: #e6f7ff;
+            border-color: var(--primary-color);
+        }
+
+        .option-item input {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+
+        /* 结果与解析样式 */
+        .result-box {
+            margin-top: 15px;
+            padding: 12px 15px;
+            border-radius: 4px;
+            display: none;
+            font-weight: bold;
+        }
+
+        .result-box.correct {
+            display: block;
+            background-color: #f6ffed;
+            border: 1px solid #b7eb8f;
+            color: var(--success-color);
+        }
+
+        .result-box.wrong {
+            display: block;
+            background-color: #fff1f0;
+            border: 1px solid #ffa39e;
+            color: var(--error-color);
+        }
+
+        .explanation {
+            margin-top: 10px;
+            padding: 12px 15px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            border-left: 4px solid #1890ff;
+            font-size: 14px;
+            color: #595959;
+            display: none;
+        }
+
+        .show-explanation {
+            display: block;
+        }
+
+        .action-btn {
+            background-color: #52c41a;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .action-btn:hover {
+            opacity: 0.9;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .jianda-answer {
+            white-space: pre-wrap;
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+            border: 1px dashed #d9d9d9;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="home-view" class="home-card">
+        <h1>吴兴区生产经营单位安全管理培训题库</h1>
+        <div class="btn-group">
+            <button class="btn" onclick="enterQuiz('fzr')">主要负责人 题库练习</button>
+            <button class="btn" onclick="enterQuiz('agl')">安全管理人员 题库练习</button>
+        </div>
+    </div>
+
+    <div id="quiz-view" class="hidden">
+        <div class="header">
+            <h2 id="quiz-title">题库系统</h2>
+            <button class="btn btn-secondary" style="padding: 6px 14px; font-size: 14px;" onclick="goHome()">返回首页</button>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('danxuan')">单选题</div>
+            <div class="tab" onclick="switchTab('duoxuan')">多选题</div>
+            <div class="tab" onclick="switchTab('panduan')">判断题</div>
+            <div class="tab" onclick="switchTab('jianda')">简答题</div>
+        </div>
+
+        <div id="questions-container">
+            </div>
+    </div>
+</div>
+
+<script>
+    // 完整的题库数据结构
+    const quizData = {
+        fzr: {
+            title: "主要负责人 题库练习",
+            danxuan: [
+                { id: 1, q: "从业人员发现事故隐患或者其他不安全因素，应当（ ）向现场安全生产管理人员或者本单位负责人报告；接到报告的人员应当及时予以处理。", options: ["在1小时内", "在2小时内", "立即", "在24小时内"], a: "C", parse: "根据《安全生产法》规定，从业人员发现事故隐患或者其他不安全因素，应当立即向现场安全生产管理人员或者本单位负责人报告。" },
+                { id: 2, q: "最新版《中华人民共和国危险化学品安全法》自（ ）起正式实施。", options: ["2025年12月27日", "2026年5月1日", "2026年4月30日", "2026年9月30日"], a: "B", parse: "最新版《中华人民共和国危险化学品安全法》自2026年5月1日起正式实施。" },
+                { id: 3, q: "根据判定标准，下列哪一项属于管理类重大事故隐患？（ ）", options: ["干式除尘系统未采取爆炸防控措施", "特种作业人员未持证上岗", "粉尘爆炸危险场所设在非框架结构的多层建筑内", "炼钢炉的水冷元件未设置监测报警装置"], a: "B", parse: "特种作业人员未持证上岗属于人员资质与教育培训缺失的管理类重大事故隐患。" },
+                { id: 4, q: "一般工贸企业安全管理人员发现安全隐患后，应当立即向（ ）报告，情况紧急时，有权停止作业或者采取可能的应急措施后撤离作业人员。", options: ["主要负责人", "车间主任", "班组长", "上级主管部门"], a: "A", parse: "一般工贸企业安全管理人员发现安全隐患后，应当立即向本单位主要负责人报告并记录在案。" },
+                { id: 5, q: "工贸企业存在粉尘爆炸危险的场所，（ ）设置在非框架结构的多层建（构）筑物内，或与居民区、员工宿舍、会议室等人员密集场所安全距离不足。", options: ["可以", "严禁", "经审批后可以", "视情况而定"], a: "B", parse: "存在粉尘爆炸危险的场所，严禁设置在非框架结构的多层建（构）筑物内或与密集场所安全距离不足。" },
+                { id: 6, q: "出租方不得将厂房出租给（ ）的企业。", options: ["员工少于50人", "未办理营业执照", "不具备安全生产条件", "非本地注册"], a: "C", parse: "《安全生产法》明确规定，生产经营单位不得将生产经营项目、场所、设备发包或者出租给不具备安全生产条件或者相应资质的单位或者个人。" },
+                { id: 7, q: "小微园区“十不准”要求中，不准在厂房、仓库内设置（ ）。", options: ["消防设备", "工作区", "宿舍", "休息室"], a: "C", parse: "不准在厂房、仓库内违规设置员工集体宿舍或住宿人员。" },
+                { id: 8, q: "生产经营单位应当建立（ ），采取技术、管理措施，及时发现并消除事故隐患。", options: ["安全生产责任制", "隐患排查治理制度", "考勤管理制度", "绩效考核制度"], a: "B", parse: "生产经营单位应当建立健全并落实生产安全事故隐患排查治理制度，采取技术、管理措施，及时发现并消除事故隐患。" },
+                { id: 9, q: "浙江省小微园区（厂中厂）安全管理“十必须”要求中，厂房必须（ ）。", options: ["安装监控设备", "配备急救设备", "保证消防审验合格", "配置警卫人员"], a: "C", parse: "厂房建设和使用必须符合消防规范，并保证消防审验合格。" },
+                { id: 10, q: "根据《工贸企业重大事故隐患判定标准》，下列情形中，属于工贸企业重大事故隐患的是（ ）。", options: ["未依法设置安全生产管理机构的", "金属冶炼企业未对从业人员进行安全生产教育培训的", "未对承包单位的安全生产工作统一协调管理的", "未为从业人员配备相应的安全防护装备"], a: "C", parse: "未对承包单位、承租单位的安全生产工作统一协调、管理，属于工贸企业通用重大事故隐患。" },
+                { id: 11, q: "《生产安全事故报告和调查处理条例》规定，生产经营单位发生生产安全事故后，事故现场有关人员应立即报告（ ）。", options: ["本单位安全管理人员", "安全生产监督管理部门", "本单位负责人", "地方政府"], a: "C", parse: "事故发生后，事故现场有关人员应当立即向本单位负责人报告。" },
+                { id: 12, q: "电气线路需规范敷设，（ ）私拉乱接。", options: ["临时用电可", "不准", "小功率可", "经电工同意可"], a: "B", parse: "电气线路敷设必须规范，严禁任何形式的私拉乱接现象。" },
+                { id: 13, q: "厂房内消防设施、器材需（ ），确保随时可用。", options: ["定期检查维护、保持完好", "按需使用、损坏后更换", "统一存放、集中管理", "由承租方自行负责"], a: "A", parse: "厂房内消防设施、器材需要定期进行检查和维护，保障其完好有效且随时可用。" },
+                { id: 14, q: "生产经营单位将生产经营项目、场所、设备发包或者出租给不具备安全生产条件或者相应资质的单位或者个人的，导致发生生产安全事故给他人造成损害的，与承包方、承租方承担（ ）赔偿责任。", options: ["主要", "连带", "平均", "次要"], a: "B", parse: "违法发包、出租导致安全事故给他人造成损害的，发包方、出租方应与承包方、承租方承担连带赔偿责任。" },
+                { id: 15, q: "落实厂中厂安全管理，出租方必须严格落实（ ）主体安全责任。", options: ["第一责任人", "分管负责人", "班组长", "一线员工"], a: "A", parse: "主要负责人是本单位安全生产的第一责任人，必须严格落实主体责任。" },
+                { id: 16, q: "厂房外窗（ ）设置铁栅栏、防盗网，影响逃生。", options: ["允许", "经审批可", "不准", "仅限低层"], a: "C", parse: "厂房及人员密集场所的外窗不准设置影响逃生和灭火救援的铁栅栏、防盗网等障碍物。" }
+            ],
+            duoxuan: [
+                { id: 1, q: "关于“双重预防机制”，指的是（ ）。", options: ["安全风险分级管控", "安全生产标准化建设", "隐患排查治理", "职业健康管理"], a: ["A", "C"], parse: "双重预防机制是指构建安全风险分级管控和隐患排查治理双重预防工作机制。" },
+                { id: 2, q: "新《安全生产法》规定，安全生产工作要强化和落实生产经营单位的主体责任，进一步加强安全生产工作建立生产经营单位负责、（ ）的机制。", options: ["职工参与", "政府监管", "行业自律", "社会监督"], a: ["A", "B", "C", "D"], parse: "我国安全生产工作实行：生产经营单位负责、职工参与、政府监管、行业自律和社会监督的机制。" },
+                { id: 3, q: "关于劳动防护用品的使用，正确的做法有（ ）。", options: ["耳塞在使用前应检查是否完好", "安全带必须高挂低用", "安全帽只要没坏，可以无限期使用", "接触酸碱岗位必须配备防酸碱工作服"], a: ["A", "B", "D"], parse: "安全帽有规定的使用期限，达到报废年限即使未损坏也必须予以更换，C项错误。" },
+                { id: 4, q: "危险化学品管理中 “十不准” 要求包含（ ）", options: ["不准乱堆乱放危险化学品", "不准违规储存危险化学品", "不准无证使用危险化学品", "不准混合存放危险化学品"], a: ["A", "B", "C", "D"], parse: "危险化学品安全管理必须严格遵守各项规定，严禁乱堆乱放、违规储存、无证使用和混合存放不相容物品。" },
+                { id: 5, q: "生产经营单位不得将生产经营项目、场所、设备发包或者出租给不具备（ ）的单位或者个人。", options: ["安全生产条件", "相应资质", "资金实力", "技术水平"], a: ["A", "B"], parse: "根据《安全生产法》规定，发包或出租对象必须具备法律规定的安全生产条件或相应资质。" },
+                { id: 6, q: "生产经营单位负责人接到事故现场有关人员的事故报告后，应当（ ）。", options: ["立即展开事故调查", "立即采取有效措施组织抢救", "立即对事故责任人作出处理", "立即如实向有关部门报告"], a: ["B", "D"], parse: "单位负责人接到报告后，应当立即采取有效措施组织抢救，并立即如实向负有安全生产监督管理职责的部门报告。" },
+                { id: 7, q: "存在粉尘爆炸危险的工贸企业，下列哪些情形应当判定为重大事故隐患？（ ）", options: ["粉尘爆炸危险场所设置在非框架结构的多层建(构)筑物内", "粉尘爆炸危险场所内设有员工宿舍、会议室、办公室", "干式除尘系统未采取泄爆、惰化、抑爆等任一种爆炸防控措施", "作业现场每天定时清理积尘"], a: ["A", "B", "C"], parse: "根据《工贸企业重大事故隐患判定标准》，ABC均为粉尘涉爆企业的重大隐患；D项定时清理积尘是落实防爆的正确合规举措。" },
+                { id: 8, q: "单位负责人必须做到的“六做到”中，关于安全投入保障的要求包括（ ）。", options: ["有监测监控", "有应急联动设施", "有人员队伍", "有演练经费"], a: ["A", "B", "C", "D"], parse: "安全生产投入需全面覆盖并有效保障监测监控、应急设施、应急队伍以及演练经费。" },
+                { id: 9, q: "现场负责人班前会“三查三交”中的“三查”指的是（ ）。", options: ["查设备维修记录", "查劳保用品佩戴安全", "查工作精神状态", "查员工仪表"], a: ["B", "C", "D"], parse: "班前会“三查”具体指：查人员精神状态、查劳动防护用品佩戴、查员工仪表。查维修记录非班前日常内容。" },
+                { id: 10, q: "生产经营单位建立的全员安全生产责任制，应当明确的内容包括（ ）。", options: ["各岗位的责任人员", "各岗位的责任范围", "各岗位的考核标准", "各岗位的奖惩措施"], a: ["A", "B", "C"], parse: "全员安全生产责任制应当明确各岗位的责任人员、责任范围和考核标准等内容。" },
+                { id: 11, q: "使用危险化学品时，以下哪些做法是正确的？（ ）", options: ["在通风橱内进行实验", "佩戴个人防护装备", "严禁饮食和吸烟", "随意混合不相容化学品"], a: ["A", "B", "C"], parse: "使用危化品应当在指定通风处、穿戴好防护，禁止吸烟进食。不相容的化学品绝对严禁随意混合。" },
+                { id: 12, q: "安全生产“三违”指的是( )。", options: ["违章作业", "违章指挥", "违反劳动律", "违法乱纪"], a: ["A", "B", "C"], parse: "安全生产中的“三违”指的是违章指挥、违章作业和违反劳动纪律。" },
+                { id: 13, q: "建设项目“三同时”是指生产性基本建设项目中的安全生产设施必须与主体工程（ ），以确保建设项目竣工投产后，符合国家规定的安全卫生标准，保障劳动者在生产过程中的安全与健康。", options: ["同时设计", "同时试生产", "同时施工", "同时投入生产和使用"], a: ["A", "C", "D"], parse: "“三同时”是指建设项目安全设施必须与主体工程同时设计、同时施工、同时投入生产和使用。" },
+                { id: 14, q: "出租方日常安全巡查重点排查（ ）", options: ["违规住人情况", "消防设施完好情况", "电气安全隐患", "危化品违规存放"], a: ["A", "B", "C", "D"], parse: "出租方日常巡查应覆盖厂中厂企业内有无违规住人、消防设施情况、电气安全以及危化品违规储存等关键隐患点。" },
+                { id: 15, q: "对于安全设备来讲，应当符合国家标准或者行业标准( )。", options: ["设计、制造", "安装、使用", "检测、维修", "改造和报备"], a: ["A", "B", "C", "D"], parse: "《安全生产法》规定，安全设备的设计、制造、安装、使用、检测、维修、改造和报废，应当符合国家标准或者行业标准。" },
+                { id: 16, q: "从业人员发现事故隐患或者其他不安全因素，应当立即向（ ）报告；接到报告的人员应当及时予以处理。", options: ["人事经理", "分管安全设备采购的经理", "现场安全生产管理人员", "本单位负责人"], a: ["C", "D"], parse: "从业人员发现事故隐患或其它不安全因素，应当立即向现场安全生产管理人员或者本单位负责人报告。" },
+                { id: 17, q: "根据《工伤保险条例》，下列哪些情形应当认定为工伤。（ ）", options: ["在工作时间和工作场所内，因工作原因受到事故伤害的", "患职业病的", "在上下班途中，受到非本人主要责任的交通事故伤害的", "在工作时间和工作场所内，因履行工作职责受到暴力等意外伤害的"], a: ["A", "B", "C", "D"], parse: "以上四种情形均属于《工伤保险条例》中规定的应当认定为工伤的具体条款。" },
+                { id: 18, q: "下列哪些属于特种作业人员，必须持证上岗。（ ）", options: ["电焊工", "电工", "仓库管理人员", "高处作业人员"], a: ["A", "B", "D"], parse: "焊接、电工作业、高处作业均属于国家法定的特种作业。仓库管理人员属于一般从业人员。" }
+            ],
+            panduan: [
+                { id: 1, q: "事故隐患是指可能导致事故发生的物的不安全状态、人的不安全行为和管理上的缺陷。", a: "Y", parse: "正确。这是事故隐患的基本要素定义。" },
+                { id: 2, q: "生产经营单位应当对从业人员进行应急教育和培训，使其掌握本岗位的应急处置技能和逃生路线。", a: "Y", parse: "正确。企业必须落实从业人员的应急培训及逃生基本常识教育。" },
+                { id: 3, q: "单位负责人只需在发生事故后如实报告事发地点即可。", a: "N", parse: "错误。事故报告内容除了事发地点，还必须包括事发时间、简要经过、伤亡人数及采取的措施等多项关键信息。" },
+                { id: 4, q: "生产经营单位储存、使用危险物品的，应当建立专门的安全管理制度和安全防护措施。", a: "Y", parse: "正确。对于危险物品的各个环节必须专人、专制、专项安全防护控制。" },
+                { id: 5, q: "一般工贸企业安全管理人员应当参与本单位新建、改建、扩建工程项目安全设施的验收工作。", a: "Y", parse: "正确。根据安全生产法，安全设施需要经过严格的验收，安全人员必须积极参与。" },
+                { id: 6, q: "生产经营单位为从业人员提供的劳动防护用品，只要符合国家标准即可，无需监督从业人员佩戴使用。", a: "N", parse: "错误。用人单位不仅要配发合格的防护用品，还负有监督、教育从业人员规范佩戴使用的法定义务。" },
+                { id: 7, q: "工贸企业重大事故隐患判定标准仅适用于冶金、有色、建材三个行业。", a: "N", parse: "错误。该判定标准适用于冶金、有色、建材、机械、轻工、纺织、烟草、商贸等冶金等工贸行业。" },
+                { id: 8, q: "生产经营单位必须对安全设备进行日常性维护、保养，并定期检测，保证正常运转。维护、保养、检测应当作好记录，并由有关人员签字。", a: "Y", parse: "正确。日常设备安全维护并签字确认是安全生产法提出的刚性台账要求。" },
+                { id: 9, q: "有限空间作业前应先通风、再检测，确认安全后方可进入作业。", a: "Y", parse: "正确。有限空间作业必须严格恪守“先通风、再检测、后作业”的安全规程流程。" },
+                { id: 10, q: "生产经营单位对从业人员的安全生产教育和培训，只需讲解安全操作规程即可。", a: "N", parse: "错误。安全教育培训内容广泛，还必须包括法律法规、规章制度、应急知识、危险因素告知等。" },
+                { id: 11, q: "使用危险化学品作业前，应将危险化学品安全技术说明书（MSDS）信息传递给每位工作人员。", a: "Y", parse: "正确。让员工提前知晓危化品理化危害及防护自救常识是必不可少的交底。" },
+                { id: 12, q: "未对承包单位、承租单位的安全生产工作统一协调、管理，但定期进行了安全检查，不构成重大事故隐患。", a: "N", parse: "错误。未进行统一协调、管理本身就是工贸行业重大事故隐患之一，定期检查无法替代统一管理的法定责任。" },
+                { id: 13, q: "生产经营单位的事故隐患排查治理情况无需向从业人员通报。", a: "N", parse: "错误。《安全生产法》明确规定，隐患排查治理情况应当向本单位从业人员如实通报。" },
+                { id: 14, q: "一般工贸企业主要负责人对本单位的安全生产工作全面负责，是本单位安全生产的第一责任人。", a: "Y", parse: "正确。主要负责人是安全生产第一责任人，需要承担全面领导管理责任。" },
+                { id: 15, q: "生产经营单位是事故隐患排查、治理和防控的责任主体。", a: "Y", parse: "正确。企业是自身隐患治理和事故预防的绝对核心主体。" },
+                { id: 16, q: "一般工贸企业主要负责人未履行安全生产管理职责，逾期未改正的，无需责令生产经营单位停产停业整顿。", a: "N", parse: "错误。对于逾期未改正的安全职责缺位，应当依法责令停产停业整顿。" },
+                { id: 17, q: "生产经营单位的从业人员有权拒绝违章指挥和强令冒险作业。", a: "Y", parse: "正确。《安全生产法》保障从业人员在面对违章指挥时的合法拒绝权利。" },
+                { id: 18, q: "生产经营单位必须依法参加工伤社会保险，保险费由从业人员自己缴纳。", a: "N", parse: "错误。工伤保险费属于法定用人单位承担费用，由用人单位全额缴纳，职工个人无需缴费。" },
+                { id: 19, q: "生产经营单位无需在有较大危险因素的生产经营场所设置安全警示标志。", a: "N", parse: "错误。必须在有较大危险因素的生产经营场所和有关设施、设备上设置明显的安全警示标志。" },
+                { id: 20, q: "一般工贸企业主要负责人未履行安全生产管理职责，导致发生生产安全事故的，构成犯罪的，依法追究刑事责任。", a: "Y", parse: "正确。未尽职造成大祸并触犯刑法的，依法需承担相应刑事责任（如重大责任事故罪）。" },
+                { id: 21, q: "生产经营单位发生生产安全事故后，事故现场有关人员可先抢救财物，再报告本单位负责人。", a: "N", parse: "错误。发生安全事故后应遵循生命至上原则，立即上报并首先保护和组织救助被困人员。" },
+                { id: 22, q: "小微企业人员少，无需建立安全隐患排查台账。", a: "N", parse: "错误。不论企业规模大小，都必须依法如实建立安全隐患排查治理相关记录台账。" },
+                { id: 23, q: "生产经营单位的从业人员在安全生产方面享有平等的权利，有权获得安全生产保障。", a: "Y", parse: "正确。生命权益平等，所有从业人员均依法享有平等获取安全保障的权利。" }
+            ],
+            jianda: [
+                { id: 1, q: "简述企业主要负责人的职责有哪些？", answer: "1. 建立健全并落实本单位全员安全生产责任制，加强安全生产标准化建设；\n2. 组织制定并实施本单位安全生产规章制度和操作规程；\n3. 组织制定并实施本单位安全生产教育和培训计划；\n4. 保证本单位安全生产投入的有效实施；\n5. 组织建立并落实安全风险分级管控和隐患排查治理双重工作机制，督促、检查本单位的安全生产工作，及时消除生产安全事故隐患；\n6. 组织制定并实施本单位的生产安全事故应急救援预案；\n7. 及时、如实报告安全生产事故。" }
+            ]
+        },
+        agl: {
+            title: "安全管理人员 题库练习",
+            danxuan: [
+                { id: 1, q: "根据《生产经营单位安全培训规定》，工贸企业安全生产管理人员的安全生产管理初次培训时间不得少于( )学时。", options: ["48", "36", "32", "24"], a: "C", parse: "工贸企业安全生产管理人员初次培训时间不得少于32学时，每年再培训时间不得少于12学时。" },
+                { id: 2, q: "最新版《中华人民共和国危险化学品安全法》自（ ）起正式实施。", options: ["2025年12月27日", "2026年5月1日", "2026年4月30日", "2026年9月30日"], a: "B", parse: "最新版危险化学品安全法自2026年5月1日起正式实施。" },
+                { id: 3, q: "工贸企业存在粉尘爆炸危险的场所，（ ）设置在非框架结构的多层建（构）筑物内，或与居民区、员工宿舍、会议室等人员密集场所安全距离不足。", options: ["可以", "严禁", "经审批后可以", "视情况而定"], a: "B", parse: "严禁在非框架结构的多层建构筑物内设置涉爆粉尘场所。" },
+                { id: 4, q: "浙江省小微园区（厂中厂）安全管理“十必须”要求中，厂房必须（ ）。", options: ["安装监控设备", "配备急救设备", "保证消防审验合格", "配置警卫人员"], a: "C", parse: "厂房工程必须经过合法的消防审计及验收、备案，保证消防审验合格。" },
+                { id: 5, q: "安全管理员牵头签订出租承租双方安全管理协议，协议签订周期为（ ）。", options: ["每年签订更新", "两年一签", "三年续签", "无需续签"], a: "A", parse: "出租方与承租方必须每年签订或更新专门的安全生产管理协议，压实全周期监管职责。" },
+                { id: 6, q: "根据新《安全生产法》，生产经营单位应当在有较大危险因素的生产经营场所和有关设施、设备上，设置明显的（ ）。", options: ["安全标语", "安全警示标志", "安全牌", "安全标志"], a: "B", parse: "对较大危险因素区域和设备，法律强制规定必须设置明显的安全警示标志。" },
+                { id: 7, q: "生产经营单位应当建立（ ），采取技术、管理措施，及时发现并消除事故隐患。", options: ["安全生产责任制", "隐患排查治理制度", "考勤管理制度", "绩效考核制度"], a: "B", parse: "排查并消除安全隐患，依托的是健全的隐患排查治理制度。" },
+                { id: 8, q: "灭火器压力表指针指向黄色区域，表示（ ）。", options: ["压力过高", "压力正常", "压力过低", "已失效"], a: "A", parse: "灭火器指针指向红色为压力不足，绿色为正常压力，黄色则代表瓶体内压力过高。" },
+                { id: 9, q: "某生产经营单位发生一起重大事故，应由（ ）组织调查。", options: ["省级政府", "设区的市级政府", "区、县级政府", "国务院或国务院授权有关部门"], a: "A", parse: "根据《生产安全事故报告和调查处理条例》，重大事故应由事故发生地省级人民政府组织事故调查组。" },
+                { id: 10, q: "根据《工贸企业重大事故隐患判定标准》，下列情形中，属于工贸企业重大事故隐患的是（ ）。", options: ["未依法设置安全生产管理机构的", "金属冶炼企业未对从业人员进行安全生产教育培训的", "未对承包单位的安全生产工作统一协调管理的", "未为从业人员配备相应的安全防护装备"], a: "C", parse: "厂中厂或发包管理中，对了承包/承租方未履行统一协调管理职责的直接属于重大事故隐患。" },
+                { id: 11, q: "危化品仓储监管中，安全管理员督促企业将危化品存放至（ ）专用库房。", options: ["车间闲置区", "楼道角落", "通风、防爆、隔离", "办公夹层"], a: "C", parse: "危险化学品应该根据本身性质存放在具备通风、防爆及满足安全隔离要求的专用危险品库房内。" },
+                { id: 12, q: "生产经营单位应当建立健全生产安全事故隐患排查治理制度，采取技术、管理措施，及时发现并消除事故隐患。事故隐患排查治理情况应当如实记录，并向（ ）通报。", options: ["从业人员", "主管部门", "监管部门", "社会公众"], a: "A", parse: "隐患排查及消除结果，应当建立专门档案并向企业全体从业人员进行如实通报。" },
+                { id: 13, q: "一般工贸企业安全管理人员应当具备与本单位所从事的生产经营活动相适应的安全生产知识和（ ），并经考核合格后方可任职。", options: ["管理能力", "操作技能", "专业技术", "应急能力"], a: "A", parse: "法律明确规定安全生产管理人员必须兼备相匹配的安全生产知识和安全管理能力。" },
+                { id: 14, q: "生产经营单位应当对重大危险源登记建档，进行定期检测、评估、监控，并制定应急预案，告知从业人员和相关人员在紧急情况下应当采取的（ ）。", options: ["逃生方法", "应急措施", "救援流程", "报告流程"], a: "B", parse: "发生危急状态时，从业人员应该清晰知晓提前被告知的应当采取的针对性应急措施。" }
+            ],
+            duoxuan: [
+                { id: 1, q: "电气安全管理严禁行为包括（ ）", options: ["超负荷用电", "使用不合格插排", "线路老化不更换", "私设临时线路"], a: ["A", "B", "C", "D"], parse: "超负荷运行、不合格接线板、绝缘老化以及私自架设临时用电线路均是极易引发火灾的电气安全违章行为。" },
+                { id: 2, q: "生产经营单位负责人接到事故现场有关人员的事故报告后，应当（ ）。", options: ["立即展开事故调查", "立即采取有效措施组织抢救", "立即对事故责任人做出处理", "立即如实向有关部门报告"], a: ["B", "D"], parse: "接收到灾情信息后，当务之急是救人和如实上报，不能先自行启动倒查或问责。" },
+                { id: 3, q: "工贸企业在进行有限空间作业时，必须严格履行“先通风、再检测、后作业”的原则。以下关于气体检测的说法，正确的有（ ）。", options: ["检测可能存在多种有毒有害气体", "检测氧气含量", "检测合格后，作业过程中无需再检测", "必须记录检测的时间、地点、气体种类和浓度"], a: ["A", "B", "D"], parse: "检测结果合格进入后，在作业中仍应当保持连续或间歇式气体检测（动态监测），C项错误。" },
+                { id: 4, q: "根据《工伤保险条例》，下列哪些情形应当认定为工伤（ ）。", options: ["在工作时间和工作场所内，因工作原因受到事故伤害的", "患职业病的", "在上下班途中，受到非本人主要责任的交通事故伤害的", "在工作时间和工作场所内，因个人原因发生口角斗殴致伤的"], a: ["A", "B", "C"], parse: "因私人恩怨在岗位上口角斗殴负伤，不属于为履行工作职责导致的意外伤害，不可认定为工伤，D错。" },
+                { id: 5, q: "关于“双重预防机制”，指的是（ ）。", options: ["安全风险分级管控", "安全生产标准化建设", "隐患排查治理", "职业健康管理"], a: ["A", "C"], parse: "双重预防机制即安全风险分级管控加隐患排查治理。" },
+                { id: 6, q: "企业在发包或者出租生产经营项目、场所时，必须履行的安全职责包括（ ）。", options: ["签订专门的安全生产管理协议", "约定各自的安全生产管理职责", "由承包方全权负责安全，发包方可以不管", "对承包单位、承租单位的安全生产工作统一协调、管理"], a: ["A", "B", "D"], parse: "发包方或出租方不能通过协议推卸自身安全第一线连带统一协调的法定职能，C选项违法。" },
+                { id: 7, q: "根据新《安全生产法》的规定，生产经营单位应当告知从业人员的事项包括（ ）。", options: ["作业场所和工作岗位危险因素", "生产经营计划", "事故应急措施", "安全防范措施"], a: ["A", "C", "D"], parse: "应当依法向员工如实全面告知岗位的潜在危险点、防范保护手段以及突发紧急状态下的应急处置措施。" },
+                { id: 8, q: "关于劳动防护用品的使用，正确的做法有（ ）。", options: ["耳塞在使用前应检查是否完好", "安全带必须高挂低用", "安全帽只要没坏，可以无限期使用", "接触酸碱岗位必须配备防酸碱工作服"], a: ["A", "B", "D"], parse: "安全帽的使用具有法定寿命，绝非未坏即可长期无限使用。" },
+                { id: 9, q: "出租方日常安全巡查重点排查（ ）", options: ["违规住人情况", "消防设施完好情况", "电气安全隐患", "危化品违规存放"], a: ["A", "B", "C", "D"], parse: "违规三合一住人、消防通道及器材缺陷、违章电气用电以及危化品等都是重点联防检查对象。" },
+                { id: 10, q: "安全管理员必须督促全员掌握 “十必会” 基础安全技能（ ）", options: ["会排查岗位事故隐患", "会规范使用灭火器、消防栓等消防器材", "火场会正确自救逃生", "会科学扑救初期火灾"], a: ["A", "B", "C", "D"], parse: "“十必会”要求基层员工深刻理解查隐患、用器材、懂自救、科学协助扑灭初期小火的核心能力。" },
+                { id: 11, q: "使用危险化学品时，以下哪些做法是正确的？（ ）", options: ["在通风橱内进行实验", "佩戴个人防护装备", "严禁饮食和吸烟", "随意混合不相容化学品"], a: ["A", "B", "C"], parse: "禁止私自将不相容或者互相排斥的化学制品放置及合并在一起，以免诱发剧烈反应。" },
+                { id: 12, q: "安全生产“三违”指的是( )。", options: ["违章作业", "违章指挥", "违反劳动律", "违法乱纪"], a: ["A", "B", "C"], parse: "典型的三违包括违章指挥、违章作业以及严重违反基本的生产劳动纪律。" },
+                { id: 13, q: "新《安全生产法》规定，安全生产工作要强化和落实生产经营单位的主体责任，进一步加强安全生产工作建立生产经营单位负责、（ ）的机制。", options: ["职工参与", "政府监管", "行业自律", "社会监督"], a: ["A", "B", "C", "D"], parse: "单位负责、职工参与、政府监管、行业自律、社会监督相互支撑构成了基础的安全治理架构。" },
+                { id: 14, q: "生产经营单位建立的全员安全生产责任制，应当明确的内容包括（ ）。", options: ["各岗位的责任人员", "各岗位的责任范围", "各岗位的考核标准", "各岗位的奖惩措施"], a: ["A", "B", "C"], parse: "全员安全生产责任制的核心是定岗、定人、定责以及确定科学的刚性考核标准。" },
+                { id: 15, q: "对于安全设备来讲，应当符合国家标准或者行业标准( )。", options: ["设计、制造", "安装、使用", "检测、维修", "改造和报备"], a: ["A", "B", "C", "D"], parse: "安全设备的全寿命周期各阶段（设计、生产、采购安装、应用、检测维护及后续改造报废）均需严控行业国标标准。" },
+                { id: 16, q: "机械企业下列哪些区域存在积水，应当判定为重大事故隐患？( )", options: ["铸造用熔炼炉的炉底", "铸造用熔炼炉的炉坑", "铸造用熔炼炉的事故坑", "熔融金属喷溅影响范围内的炉前平台"], a: ["A", "B", "C", "D"], parse: "高温熔融金属一旦在这些关键生产区域接触积水，极易瞬间引发猛烈的水蒸汽物理爆炸，因此一律判定为重大隐患。" },
+                { id: 17, q: "发现事故隐患或者其他不安全因素，应当立即向（ ）报告；接到报告的人员应当及时予以处理。", options: ["人事经理", "分管安全设备采购的经理", "现场安全生产管理人员", "本单位负责人"], a: ["C", "D"], parse: "发现异样应立即面向现场一线安全员或者直达单位相关安全负责人。" },
+                { id: 18, q: "生产经营单位不得将生产经营项目、场所、设备发包或者出租给不具备（ ）的单位或者个人。", options: ["安全生产条件", "相应资质", "资金实力", "技术水平"], a: ["A", "B"], parse: "安全审验的重中之重是必须查验其法定的安全资质和现场生产防护基本硬件条件。" },
+                { id: 19, q: "安全管理员明令禁止在生产区域设置的场所（ ）", options: ["专用工具库房", "员工集体宿舍", "厨房明火灶台", "成品成品堆放区"], a: ["B", "C"], parse: "生产及仓储核心连片区域内部，绝对不准设置员工集体宿舍住人，也不准违规动用明火灶台建立厨房。" }
+            ],
+            panduan: [
+                { id: 1, q: "安全生产管理，坚持“安全第一、预防为主、综合治理”的方针。", a: "Y", parse: "正确。这是我国长期以来坚持推行的安全生产工作的核心十二字方针。" },
+                { id: 2, q: "所有企业只要购买了工伤保险，就可以不购买安全生产责任保险（安责险）。", a: "N", parse: "错误。工伤保险是社会统筹基本保险，而高危及重点工贸行业依照法律法规应当强制投保商业性质的安全生产责任保险，两者无法等同对冲。" },
+                { id: 3, q: "生产经营单位对应当淘汰的危及生产安全的落后工艺、设备，可采取加强管理和加强安全教育措施后继续使用。", a: "N", parse: "错误。法律严令禁止继续运转已经被列入产业明令淘汰目录的危及安全的危险低效落后工艺和设备。" },
+                { id: 4, q: "从业人员发现直接危及人身安全的紧急情况时，有权停止作业或者在采取可能的应急措施后撤离作业场所。", a: "Y", parse: "正确。这是《安全生产法》赋予基层所有一线从业工人的合法“紧急避险权”。" },
+                { id: 5, q: "生产经营单位使用被派遣劳动者的，不必对被派遣劳动者进行安全生产教育和培训，由劳务派遣单位负责。", a: "N", parse: "错误。接收并使用派遣劳务工人的企业是现场实际受益者，必须将其作为本单位全员一样，履行全过程安全技术交底及教育培训责任。" },
+                { id: 6, q: "使用危险化学品作业前，应将危险化学品安全技术说明书（MSDS）信息传递给每位工作人员。", a: "Y", parse: "正确。确保每一个经手或接触化学药品的职员知晓理化性质和基本防护操作。" },
+                { id: 7, q: "粉尘爆炸危险场所可以不使用防爆电气设备。", a: "N", parse: "错误。粉尘极易被电气火花及局部过热点燃引发粉尘爆炸，相关涉险环境内部必须高标布设防爆级电气元件设备。" },
+                { id: 8, q: "安全设施的投资应当纳入建设项目概算。", a: "Y", parse: "正确。安全设施投资作为项目整体资金的一部分，必须同时列入建设期工程总概算预算中。" },
+                { id: 9, q: "为了赶生产进度，可以临时占用、锁闭、封堵生产经营场所或者员工宿舍的出口、疏散通道。", a: "N", parse: "错误。生命疏散通道和安全逃生出口在任何时间、任何情况下都严禁私自侵占、锁闭或封堵。" },
+                { id: 10, q: "企业内部制定安全操作规程通常采用简式。", a: "Y", parse: "正确。简式操作规程由于提炼精简，更容易让现场工人消化领会并严格执行。" },
+                { id: 11, q: "生产经营单位应建立健全安全生产管理台账，上级部门要求建立的台账目录中没有的可以不建立。", a: "N", parse: "错误。台账建立应当根据自身实际拥有的危险源和特种设备据实开展，上级清单仅为最低标准或抽查指引。" },
+                { id: 12, q: "事故隐患是指可能导致事故发生的物的不安全状态、人的不安全行为和管理上的缺陷。", a: "Y", parse: "正确。包含了物态、人为及背后管理机制失效三个判定范畴。" },
+                { id: 13, q: "生产经营单位对从业人员的安全生产教育和培训，只需讲解安全操作规程即可。", a: "N", parse: "错误。教育课件还应全面涉及安全生产政策文件、法规制度、风险地图辨识和事故自救手段。" },
+                { id: 14, q: "一般工贸企业安全管理人员应当监督本单位安全生产责任制的落实，对未落实的岗位和人员提出整改意见。", a: "Y", parse: "正确。这是安全员日常行使内部督查和管理职责的重要部分。" },
+                { id: 15, q: "园区所有生产、仓储、办公经营场所，必须全部纳入安全管理员统一监管。", a: "Y", parse: "正确。安全防范不留任何盲区和死角，红线内必须一体化全要素纳入并落实严密的安全监督。" },
+                { id: 16, q: "一般工贸企业安全管理人员应当参与本单位新建、改建、扩建工程项目安全设施的验收工作。", a: "Y", parse: "正确。安全员需要严把新建、改建、扩建项目的源头安全设施准入验收关。" },
+                { id: 17, q: "生产经营单位为从业人员提供的劳动防护用品，只要符合国家标准即可，无需监督从业人员佩戴使用。", a: "N", parse: "错误。发放仅完成了前半步，在现场严格盯防、教导工人习惯并正确使用劳保用品是更重要的管理职责。" },
+                { id: 18, q: "园区安全管理员可不经资质审核，直接允许陌生企业入驻投产。", a: "N", parse: "错误。厂中厂招商引进阶段，必须前置开展严苛的安全基本条件及行业准入资质合法性联审。" },
+                { id: 19, q: "生产经营单位的从业人员有权拒绝违章指挥和强令冒险作业。", a: "Y", parse: "正确。面对明显的违章指令或者强行要求冒险掘进、作业等要求，基层人员有法定拒绝权。" },
+                { id: 20, q: "生产经营单位发生生产安全事故后，事故现场有关人员可先抢救财物，再报告本单位负责人。", a: "N", parse: "错误。生命至上是红线，事故发生首先是保护人身生命安全和向管理层告警呼救，而非搬运抢夺货品物资。" },
+                { id: 21, q: "一般工贸企业安全管理人员无需经考核合格，即可上岗开展安全管理工作。", a: "N", parse: "错误。从事安全生产管理岗位的专项业务人员，必须依法经过主管部门统一的安全生产基础知识和管理能力考核并顺利达标。" },
+                { id: 22, q: "生产经营单位必须对安全设备进行日常性维护、保养，并定期检测，保证正常运转。维护、保养、检测应当作好记录，并由有关人员签字。", a: "Y", parse: "正确。维护、维修、定期自检必须步步留痕并落实有关承办人的责任亲笔签字确认。" },
+                { id: 23, q: "生产经营单位使用被派遣劳动者的，不必对被派遣劳动者进行岗位安全操作规程和安全操作技能的教育和培训。", a: "N", parse: "错误。外聘及派遣劳动工进入具体工位前，必须切实履行同质化的岗位危险因素和实操规程专项交底培训。" },
+                { id: 24, q: "生产经营单位只需建立安全生产责任制，无需明确各岗位的责任人员和责任范围。", a: "N", parse: "错误。责任制如果无法清晰落脚到各个工位具体名字、具体岗位职责和考核边界，就等同于虚设的纸面架空管理。" },
+                { id: 25, q: "生产经营单位对重大危险源只需登记建档，无需进行定期检测、评估和监控。", a: "N", parse: "错误。除建立健全档案外，对重大危险源还必须引入高度自动化的动态实监测、定期技术状态评估和全天候监控网络。" },
+                { id: 26, q: "安全管理员必须严厉制止厂中厂私自扩建、违建简易附属用房行为。", a: "Y", parse: "正确。厂中厂私自搭盖和加建简易夹层、铁皮棚等往往占用消防间距，极易引火成灾，必须重拳强制拆除或制止。" }
+            ],
+            jianda: [
+                { id: 1, q: "简述一下企业安全管理人员应履行职责有哪些？", answer: "1. 组织或者参与拟订本单位安全生产规章制度、操作规程和生产安全事故应急救援预案；\n2. 组织或者参与本单位安全生产教育和培训，如实记录安全生产教育和培训情况；\n3. 组织开展危险源辨识和评估，督促落实本单位重大危险源的安全管理措施；\n4. 组织或者参与本单位应急救援演练；\n5. 检查本单位的安全生产状况，及时排查生产安全事故隐患，提出改进安全生产管理的建议；\n6. 制止和纠正违章指挥、强令冒险作业、违反操作规程的行为；\n7. 督促落实本单位安全生产整改措施。" }
+            ]
+        }
+    };
+
+    let currentRole = ''; // 当前角色：fzr 或 agl
+    let currentTab = 'danxuan'; // 当前题型
+
+    // 进入选定题库
+    function enterQuiz(role) {
+        currentRole = role;
+        document.getElementById('home-view').classList.add('hidden');
+        document.getElementById('quiz-view').classList.remove('hidden');
+        document.getElementById('quiz-title').innerText = quizData[role].title;
+        switchTab('danxuan');
+    }
+
+    // 返回首页
+    function goHome() {
+        document.getElementById('quiz-view').classList.add('hidden');
+        document.getElementById('home-view').classList.remove('hidden');
+    }
+
+    // 切换题型标签
+    function switchTab(tabName) {
+        currentTab = tabName;
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            if(tab.innerText === getTabLabel(tabName)) {
+                tab.classList.add('active');
+            } else {
+                tab.classList.remove('active');
+            }
+        });
+        renderQuestions();
+    }
+
+    function getTabLabel(tabName) {
+        switch(tabName) {
+            case 'danxuan': return '单选题';
+            case 'duoxuan': return '多选题';
+            case 'panduan': return '判断题';
+            case 'jianda': return '简答题';
+        }
+    }
+
+    // 渲染题目列表
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        container.innerHTML = '';
+        const list = quizData[currentRole][currentTab];
+
+        if (!list || list.length === 0) {
+            container.innerHTML = '<div style="text-align:center;padding:20px;color:#999;">暂无题目</div>';
+            return;
+        }
+
+        list.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            
+            // 题干渲染
+            let html = `<div class="question-title">第${index + 1}题. ${item.q}</div>`;
+            
+            if (currentTab === 'danxuan') {
+                html += `<ul class="options-list">`;
+                item.options.forEach((opt, idx) => {
+                    const code = String.fromCharCode(65 + idx);
+                    html += `
+                        <li class="option-item" onclick="checkSingle('${item.id}', '${code}', this)">
+                            <input type="radio" name="q_${item.id}" value="${code}">
+                            <span>${code}. ${opt}</span>
+                        </li>`;
+                });
+                html += `</ul>`;
+                html += `
+                    <div id="result_${item.id}" class="result-box"></div>
+                    <div id="parse_${item.id}" class="explanation"><strong>参考解析：</strong>${item.parse}</div>`;
+            } 
+            else if (currentTab === 'duoxuan') {
+                html += `<ul class="options-list">`;
+                item.options.forEach((opt, idx) => {
+                    const code = String.fromCharCode(65 + idx);
+                    html += `
+                        <li class="option-item" onclick="toggleCheckbox(this)">
+                            <input type="checkbox" name="q_${item.id}" value="${code}">
+                            <span>${code}. ${opt}</span>
+                        </li>`;
+                });
+                html += `</ul>`;
+                html += `
+                    <button class="action-btn" onclick="checkMulti('${item.id}')">提交答案</button>
+                    <div id="result_${item.id}" class="result-box"></div>
+                    <div id="parse_${item.id}" class="explanation"><strong>参考解析：</strong>${item.parse}</div>`;
+            } 
+            else if (currentTab === 'panduan') {
+                html += `
+                    <ul class="options-list">
+                        <li class="option-item" onclick="checkJudge('${item.id}', 'Y', this)">
+                            <input type="radio" name="q_${item.id}" value="Y">
+                            <span>正确（ √ ）</span>
+                        </li>
+                        <li class="option-item" onclick="checkJudge('${item.id}', 'N', this)">
+                            <input type="radio" name="q_${item.id}" value="N">
+                            <span>错误（ × ）</span>
+                        </li>
+                    </ul>`;
+                html += `
+                    <div id="result_${item.id}" class="result-box"></div>
+                    <div id="parse_${item.id}" class="explanation"><strong>参考解析：</strong>${item.parse}</div>`;
+            } 
+            else if (currentTab === 'jianda') {
+                html += `
+                    <button class="action-btn" onclick="toggleJianda('${item.id}')">显示参考答案</button>
+                    <div id="jianda_${item.id}" class="jianda-answer">${item.answer}</div>`;
+            }
+
+            card.innerHTML = html;
+            container.appendChild(card);
+        });
+    }
+
+    // 单选题校验
+    function checkSingle(id, userAns, element) {
+        const list = quizData[currentRole]['danxuan'];
+        const item = list.find(q => q.id == id);
+        const resultBox = document.getElementById(`result_${id}`);
+        const parseBox = document.getElementById(`parse_${id}`);
+        
+        // 选中样式处理
+        const parent = element.parentNode;
+        parent.querySelectorAll('input').forEach(i => i.checked = false);
+        element.querySelector('input').checked = true;
+
+        if (userAns === item.a) {
+            resultBox.className = "result-box correct";
+            resultBox.innerText = `回答正确！`;
+        } else {
+            resultBox.className = "result-box wrong";
+            resultBox.innerText = `回答错误！正确答案是：${item.a}`;
+        }
+        parseBox.classList.add('show-explanation');
+    }
+
+    // 多选题选项辅助点击
+    function toggleCheckbox(element) {
+        const cb = element.querySelector('input');
+        cb.checked = !cb.checked;
+    }
+
+    // 多选题提交校验
+    function checkMulti(id) {
+        const list = quizData[currentRole]['duoxuan'];
+        const item = list.find(q => q.id == id);
+        const checkboxes = document.querySelectorAll(`input[name="q_${id}"]:checked`);
+        const resultBox = document.getElementById(`result_${id}`);
+        const parseBox = document.getElementById(`parse_${id}`);
+
+        let userAns = [];
+        checkboxes.forEach(cb => userAns.push(cb.value));
+        userAns.sort();
+
+        const correctAns = [...item.a].sort();
+        const isCorrect = userAns.length === correctAns.length && userAns.every((v, i) => v === correctAns[i]);
+
+        if (isCorrect) {
+            resultBox.className = "result-box correct";
+            resultBox.innerText = `回答正确！`;
+        } else {
+            resultBox.className = "result-box wrong";
+            resultBox.innerText = `回答错误或漏选！正确答案是：${item.a.join('')}`;
+        }
+        parseBox.classList.add('show-explanation');
+    }
+
+    // 判断题校验
+    function checkJudge(id, userAns, element) {
+        const list = quizData[currentRole]['panduan'];
+        const item = list.find(q => q.id == id);
+        const resultBox = document.getElementById(`result_${id}`);
+        const parseBox = document.getElementById(`parse_${id}`);
+
+        const parent = element.parentNode;
+        parent.querySelectorAll('input').forEach(i => i.checked = false);
+        element.querySelector('input').checked = true;
+
+        const showCorrectStr = item.a === 'Y' ? "正确（ √ ）" : "错误（ × ）";
+
+        if (userAns === item.a) {
+            resultBox.className = "result-box correct";
+            resultBox.innerText = `回答正确！`;
+        } else {
+            resultBox.className = "result-box wrong";
+            resultBox.innerText = `回答错误！正确答案是：${showCorrectStr}`;
+        }
+        parseBox.classList.add('show-explanation');
+    }
+
+    // 简答题答案切换显示
+    function toggleJianda(id) {
+        const answerBox = document.getElementById(`jianda_${id}`);
+        if(answerBox.style.display === 'block') {
+            answerBox.style.display = 'none';
+        } else {
+            answerBox.style.display = 'block';
+        }
+    }
+</script>
+
+</body>
+</html>
